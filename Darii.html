@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cielo nocturno</title>
+<style>
+    body {
+margin: 0;
+background: #030312;
+color: #ffffff;
+font-family: Arial, sans-serif;
+background-image: url('fondo-estrellas.jpg');
+background-size: cover;
+background-position: center;
+background-attachment: fixed;
+}
+
+
+header {
+text-align: center;
+padding: 20px 0;
+}
+
+
+.sky-container {
+position: relative;
+width: 100%;
+height: 350px;
+background: radial-gradient(circle at center, #0a0a2a, #030312);
+overflow: hidden;
+}
+
+
+.star {
+position: absolute;
+width: 3px;
+height: 3px;
+background: white;
+border-radius: 50%;
+opacity: 0.5;
+animation: twinkle 2s infinite ease-in-out;
+}
+
+
+@keyframes twinkle {
+0% { opacity: 0.3; }
+50% { opacity: 1; }
+100% { opacity: 0.3; }
+}
+
+
+section {
+padding: 20px;
+}
+
+
+.constelacion {
+margin-bottom: 25px;
+padding: 15px;
+background: #111122;
+border-radius: 8px;
+}
+.constelacion h2 {
+margin-top: 0;
+}
+</style>
+</head>
+<body>
+<header>
+<h1>Mapa del Cielo Nocturno</h1>
+<p>Observa constelaciones y datos de estas </p>
+</header>
+
+
+<div class="sky-container" id="sky"></div>
+
+
+<section>
+<div style="text-align:center; margin-bottom:20px;">
+<h2>Constelaciones destacadas</h2>
+<p>Las constelaciones han sido claves para orientarnos y comprender el cielo durante siglos. A continuación tres de las más destacadas: la Osa Menor, Orión y Libra, cada una con un significado y función particular.</p>
+</div>
+<div class="constelacion">
+<h2>Osa Menor</h2>
+<p>La estrella Polar es parte de esta constelación. Está aproximadamente a 433 años luz.</p>
+</div>
+
+
+<div class="constelacion">
+<h2>Orión</h2>
+<p>Una de las constelaciones más fáciles de reconocer. Su estrella Betelgeuse está a unos 642 años luz.</p>
+</div>
+
+
+<div class="constelacion">
+<h2>Libra</h2>
+<p>Representa la balanza. Sus estrellas principales están entre 160 y 700 años luz.</p>
+</div>
+<div class="constelacion">
+<h2>Osa Menor</h2>
+<img src="https://media.istockphoto.com/id/511671048/es/vector/constelaci%C3%B3n-poco-mirlo-acu%C3%A1tico.jpg?s=612x612&w=0&k=20&c=hHImikFeBw3viP8-pk84m2webKzdys3BIb7R6QcwdZY=" alt="Osa Menor" style="width:200px; border-radius:8px;">
+
+
+<div class="constelacion">
+<h2>Orión</h2>
+<img src="https://media.istockphoto.com/id/472356263/es/vector/constellation-de-orion.jpg?s=612x612&w=0&k=20&c=CxhVebJ7zN-i0RG5_NJde4-0YkP30gZODzbuyJ1A-1c=" alt="Orión" style="width:200px; border-radius:8px;">
+</div>
+
+
+<div class="constelacion">
+<h2>Libra</h2>
+<img src="https://i.pinimg.com/736x/73/92/88/739288b6a889feeb4a70328b5fcc9498.jpg" alt="Orión" style="width:200px; border-radius:8px;">
+</div>
+
+
+</section>
+
+
+<script>
+const sky = document.getElementById('sky');
+
+
+function createStars(amount) {
+for (let i = 0; i < amount; i++) {
+const star = document.createElement('div');
+star.classList.add('star');
+star.style.top = Math.random() * 100 + '%';
+star.style.left = Math.random() * 100 + '%';
+star.style.animationDuration = (1 + Math.random() * 2) + 's';
+sky.appendChild(star);
+}
+}
+createStars(120);
+</script>
+<audio controls autoplay loop style="width:100%; margin-top:20px;">
+    <source src="The Neighbourhood - Stargazing (Sub español e inglés) - Stardust.mp3" type="audio/mpeg"></sourcesrc>
+</audio>
+</body>
+</html>
